@@ -21,6 +21,18 @@ the blocks around the point you are watching. A seek fetches the block it lands 
 No. The video plays as it is stored, through libmpv. HEVC 10-bit, HDR and ASS subtitles all work,
 with hardware decoding where the device has it.
 
+## Subtitles are hard to read. Can I change them?
+
+Yes. In **Settings → Subtitles** you can set the size, position, font, colours, outline, box,
+shadow and blur. A **Box** background is easiest to read on bright scenes. Styled subtitles (ASS)
+keep the look, size and place their makers gave them, unless you turn on **Restyle styled
+subtitles**.
+
+## The subtitles are early or late.
+
+Press **Z** to show them 0.1 s earlier and **X** to show them later, or use **Delay** in the
+player's subtitle menu. The delay holds for the file you are watching only.
+
 ## Does it provide any videos?
 
 No. It plays what you keep in Proton Drive or what someone shares with you. It has no catalogue,
