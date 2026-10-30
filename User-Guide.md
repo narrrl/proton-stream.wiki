@@ -13,18 +13,36 @@ The app has five pages, in the bar at the top: **Library**, **History**, **Share
 The library shows every title from every share in one place. Two shares that hold the same show
 show it once.
 
-- **The banner** at the top shows the title you watched last, with **Resume** and **More info**.
+- **The banner** across the top shows the title you watched last first, with **Resume**, how far
+  into it you are, **More info** and **My List**. It then turns through up to four more titles that have a wide
+  picture, a different set each day, moving on every eight seconds. It holds still while the
+  pointer is over it; on a phone, swipe it or tap a dot under it to move on yourself. Its shading
+  takes on the colours of the picture behind it, and so does the top of a title's page.
 - **Continue watching** has the episode you stopped in for each show, or the next one when you
   finished an episode. To take a show off this row, right-click it and choose **Remove from
   Continue watching**.
+- **New episodes** has the shows you are watching that got episodes since you last watched them.
+  Their tiles say how many, for example **3 new**.
+- **My List** has the titles you put aside to watch, the last one added first.
+- **Recently added** has the titles that arrived in the last two weeks and that you have not
+  started. Their tiles say **New**. What was already there when you added a share is not new.
 - **Shelves** such as **Airing now**, **Directed by Satoshi Kon** or **From MADHOUSE** appear when
   posters and descriptions are on. The app shows at most four, and only for a director, studio or
-  genre with at least three titles.
+  genre with at least three titles. On a shelf, a show that is still airing says when its next
+  episode is out, for example **Ep 8 · in 2 d**.
 - **All titles** is the full grid. Choose a filter and a sort order above it.
+
+Rows that run past the window fade out at the edge. Point at a row to show the arrows at its
+ends, which move it along by a page.
 
 | Filters | Sort orders |
 |---|---|
-| All, Series, Films, Watching, Not started, Downloaded | A – Z, Recently watched, Recently added, Newest, Highest rated, Most popular |
+| All, My List, Series, Films, Watching, Not started, Downloaded | A – Z, Recently watched, Recently added, Newest, Highest rated, Most popular |
+
+**My List** is a list of titles to watch later. Add a title with **My List** on its page or on
+the banner, or right-click its tile and choose **Add to My List**. Choose the button again, or
+**Remove from My List**, to take it off. When you are signed in, the list syncs to your other
+devices ([Account and sync](Account-and-Sync)).
 
 **Group franchises** folds a series, its sequels and its films into one tile with a **+N** badge.
 It is on by default, and needs posters and descriptions to know what belongs together.
@@ -60,18 +78,33 @@ containers.
 
 ## A title's page
 
-Click a title to open its page. **Esc** goes back.
+Click a title to open its page. **Esc** goes back. On a phone, the picture at the top slides
+away more slowly than the page, and once it has gone a bar with the title's name stays at the
+top.
 
 - **Resume S01E03 · 12:04** continues where you stopped. **Start over** plays the episode from
   the beginning.
 - **Download show** keeps every episode on this device. See [Downloads](#downloads).
-- **Match…** opens the matcher, where you choose which AniList or TMDB entry the title is. Use it
-  when the app guessed wrong or did not guess at all. A match you pick is never replaced.
-- **More on AniList** (or TMDB) opens the title's page there.
-- Each season has **Mark season watched** and **Download season**.
-- Each episode shows a tick when you have watched it. Right-click an episode and choose **Mark
+- **Match…** opens the matcher, where you choose which AniList, TVmaze or TMDB entry the title
+  is. Each result names the site it came from. Use it when the app guessed wrong or did not guess
+  at all. A match you pick is never replaced.
+- **More on AniList** (or TVmaze, or TMDB) opens the title's page there.
+- Each season has **Mark season watched** and **Download season**. A show with more than five
+  seasons lists them in a drop-down instead of a row of buttons.
+- With posters and descriptions on, a chip under the name says where the show stands: **Airing**
+  with the day the next episode comes out, **Finished**, **Upcoming**, **On hiatus** or
+  **Cancelled**.
+- Each episode shows a tick when you have watched it, at the end of its row and in the corner of
+  its picture. Right-click an episode and choose **Mark
   watched up to here** to tick it and every episode before it.
 - **In this franchise** lists the other parts of the series, when posters and descriptions are on.
+- With posters and descriptions on, a show's logo takes the place of its name at the top of the
+  page and on the library's banner, and each episode says how long it runs. A film says how long
+  it runs in the line under its name.
+- A title with no wide picture shows its poster blurred across the top of the page instead, and
+  on the library's banner the poster itself beside it.
+- Small marks under the name say what most of the files are, when their names say it: **4K**,
+  **1080p**, **HDR**, **10-bit** or **Dual audio**.
 
 An episode counts as watched once you have seen 90% of it.
 
@@ -217,6 +250,11 @@ a video that is playing changes at once.
 **Posters and descriptions**
 
 - Off by default. When it is on, the app sends the names of your titles to the provider you pick:
-  **AniList** (no key needed) or **TMDB** (needs a free API key). See [Privacy](Privacy).
+  **AniList** (no key needed) or **TMDB** (needs a free API key). With AniList, a title it does
+  not have, such as a live-action show, is looked up on **TVmaze** next, which needs no key
+  either. See [Privacy](Privacy).
+- **TMDB API key:** needed for TMDB, optional with AniList. With a key, films and shows that have
+  no wide picture or logo get TMDB's, asked for by their TMDB id alone. After saving a key,
+  **Match everything again** fetches them for titles already matched.
 - **Match the library** looks up new titles now. **Match everything again** looks up every title,
   except those you matched by hand.

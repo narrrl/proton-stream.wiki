@@ -45,8 +45,8 @@ good. What hung off it was not:
 |---|---|---|
 | **AniList** GraphQL | none | Identity. Search, every alias, cover art, relations (`SEQUEL`, `PREQUEL`, `SIDE_STORY`…), studios, staff, tags, format, season, popularity, next airing episode, the MAL id. |
 | **ani.zip** `api.ani.zip/mappings?anilist_id=` | none | Everything AniList lacks, per AniList id: TVDB season, episode and absolute numbers; episode titles in several languages; TVDB synopses; 16:9 stills; air dates; runtime. Series art: TVDB **fanart at 1920×1080**, poster, banner, logo. Cross-ids for MAL, AniDB, TVDB, TMDB, Kitsu, IMDb. A community service — cache what it says. |
-| **TMDB** | free key | Film backdrops and logos; live-action TV. Already implemented. |
-| **TVmaze** | none | Live-action TV episodes, keyless. |
+| **TMDB** | free key | Film backdrops and logos; live-action TV. Chosen as the provider, or with AniList chosen, asked by id for art alone. |
+| **TVmaze** | none | Live-action TV: episodes with 16:9 stills and runtimes, network, status, full-HD backgrounds. No films; its "typography" art is a JPEG, so no logos. In use after AniList. |
 | **AniSkip** | none | Opening and ending timestamps by MAL id and episode. |
 | **Jikan** (MAL) | none | Filler and recap flags. Timed out when tried; optional. |
 | **manami-project/anime-offline-database** | none | Every anime with its synonyms, ids and relations, as one 6 MB `.zst`. Matching against it locally sends no title anywhere. |
@@ -170,11 +170,92 @@ AniList, so a search that finds nothing is asked again without it.
 
 Not done: TMDB fills no details.
 
+**Logos and running times.** ani.zip sent both from the start and neither was
+kept. Enrichment now keeps the series' TVDB *Clearlogo* — a transparent PNG —
+in `title_metadata.logo_url`, kept across a refresh of the same entry like the
+fanart, and each episode's running time (TVDB's, else AniDB's `length`) in
+`episode_metadata.runtime`. AniList's `duration` lands in
+`TitleDetails::runtime`: minutes per episode for a series, the whole running
+time for a film. TMDB's episode runtimes are kept the same way.
+
+A clear logo is padded to a square, so every client crops it to its visible
+pixels before drawing it (`trim_alpha` on the desktop, `opaqueBounds` on
+Android and iOS). It replaces the name over the library's banner and at the
+top of the title page — except on a light theme's title page, where lettering
+made for dark art could vanish. A film's running time joins its line of facts;
+an episode row shows its own (on Android and iOS in place of the file size).
+
+**Schema v13** adds the two columns and marks every AniList title un-enriched,
+deleting nothing. `TitleDetails::revision` makes details written before
+`runtime` existed refetch by id on the next run; they stay on screen until the
+answer lands, rather than being blanked by the migration as schema v10 did.
+
 ## Phase 3 — reach
+
+**Routing by title (done).** One provider for the whole library left Game of
+Thrones unmatched in a share of anime, and switching the library to TMDB would
+have thrown away every AniList match, chain and shelf. So the providers are now
+asked in a chain (`pstr_meta::service::chain_of`): with AniList chosen, a title
+AniList has no match for is searched on TVmaze, keyless, before it is given up
+on. TMDB, which has television itself, is still asked alone.
+
+- A match is stored under the provider that gave it, and everything after it
+  — enrichment, refreshing details by id — goes to that provider.
+- A miss is stored under the *last* provider asked. `MetadataRecord::is_fresh`
+  takes the chain, and a miss only stands when the chain ends with the provider
+  that stored it. So an AniList miss from before TVmaze joined is not trusted,
+  and the next run asks TVmaze at once rather than after the miss expires.
+- A provider that fails (a timeout, a 429) ends the lookup with an error rather
+  than falling through. The next provider's answer for a title AniList could
+  not be asked about is a guess about an anime, and a guess stored as a match
+  would stay.
+- TVmaze is not asked about a title the library knows to be a film. It has
+  none, and a show sharing a film's name is far more often wrong than an
+  adaptation.
+- A hand search asks every provider in the chain and labels each result with
+  the provider it came from; picking one pins the title to that provider.
+
+TVmaze answers search with whole show records — genres, network, status,
+premiere date, runtime, rating — so a match carries its details with no second
+request. Enrichment is one more: `/shows/{id}` with the episodes and images
+embedded. Specials, which TVmaze numbers nowhere a file would, are left out.
+
+**Episode names from scene releases (done).** `Game.of.Thrones.S01E01.Winter.Is.Coming.2160p…`
+names its episode in dotted words, and `naming::episode_title` now reads them,
+stopping at the first release tag. A dotted run that no tag ends is not taken.
+This is the fallback for a title no provider has.
+
+**Film art from TMDB by id (done).** TVDB has no films, so ani.zip has no
+fanart or logo for one, and seventeen of the library's titles — nearly all
+films — had nothing wide to draw. ani.zip does give the TMDB id
+(`mappings.themoviedb_id`, with `mappings.type` saying whether it is a film's
+or a show's). With a TMDB key stored and AniList chosen, an entry left without a
+backdrop or a logo is asked for `/{movie,tv}/{id}/images`: one request, by id,
+so no title name goes to TMDB. A backdrop without lettering is preferred, and a
+PNG logo in the viewer's language, then English. An OVA's or a special's id is
+left alone, since TMDB files those either way. A failure there is logged and
+the enrichment stored without the art, rather than lost over decoration.
+
+With TMDB itself chosen, enrichment now makes the same request for the logo,
+and backdrops are fetched at `w1280` rather than `w780`, since they fill the
+width of the title page.
+
+**A band that never looks broken (done).** A title with no wide art drew
+its poster cropped to the band's shape: a blown-up slice of the middle of it.
+Now the poster is squeezed to 64×36 and blurred once, when it is fetched
+(`Fit::Ambient`; the cache keeps the wash, not the poster), and that is
+stretched across the band — the poster's colours and light rather than a
+crop. The library's banner then stands the poster itself at its right. Android
+and iOS blur the poster the same way (Android 12 and later; older versions
+decode it tiny, which softens it less).
+
+**Quality from file names (done).** `naming::quality` reads `2160p`, `HDR`,
+`10-bit` and `Dual-Audio` out of a release name, and a title's page shows what
+most of its files say. No release group is read.
+
+Still to do:
 
 - **Local matching** against the offline database, so only ids leave the
   machine.
-- **Routing by title**: AniList first, then TMDB (with a key) or TVmaze for
-  whatever is not anime — Game of Thrones in a mostly-anime share.
 - **Skip intro** from AniSkip for files without chapters, and filler flags from
   Jikan.
