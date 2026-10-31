@@ -11,12 +11,16 @@ and to nothing else unless you turn on posters and descriptions. This page lists
 | AniList and ani.zip, or TMDB | The names of the titles in your library, and the ids of matched titles | Only with **Posters and descriptions** on |
 | TVmaze | With AniList chosen: the names of the titles AniList has no match for, and the ids of those TVmaze matched | Only with **Posters and descriptions** on |
 | TMDB, with AniList chosen | The TMDB ids of matched titles that have no wide picture or logo yet. Never a title's name | Only with **Posters and descriptions** on and a TMDB key saved |
+| AniSkip | The MyAnimeList id and episode number of what you play, and the file's length. Never a name | Only with **Posters and descriptions** on, when you play an episode whose file does not mark its opening and ending |
 
 Nothing else leaves your device. There is no telemetry, no crash reporting and no update check.
 
 **Posters and descriptions** are off by default. When they are on, the provider learns the names
 of the titles in your library. It does not learn your files, your watch history or your shares.
 Turning them off deletes every stored answer.
+
+**Trailer** on a title's page opens the trailer's YouTube or Dailymotion page in your web
+browser. The app sends nothing there itself; your browser loads the page as it would any link.
 
 ## Secrets
 
@@ -47,7 +51,7 @@ player is handed an opaque token, not a link, so no secret ends up in its log or
 
 | What | Where on Linux |
 |---|---|
-| Settings and the share list (without secrets) | `~/.config/proton-stream/` |
+| Settings, the share list (without secrets), My List and your last eight searches (`recent-searches.json`) | `~/.config/proton-stream/` |
 | The library and watch history (`catalog.db`) and downloads (`offline/`) | `~/.local/share/proton-stream/` |
 | Streamed video (`blocks/`), thumbnails and posters | `~/.cache/proton-stream/` |
 
@@ -61,6 +65,9 @@ can play them. Empty the cache in **Settings → Storage**, and delete downloads
 
 The library database holds file names and your watch history, in plain text. It holds no
 secrets.
+
+Recent searches are saved only when you open something a search found, are never synced, and
+**Clear recent searches** under the empty search box deletes them.
 
 ## Other people on the same computer
 

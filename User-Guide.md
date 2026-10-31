@@ -26,6 +26,8 @@ show it once.
 - **My List** has the titles you put aside to watch, the last one added first.
 - **Recently added** has the titles that arrived in the last two weeks and that you have not
   started. Their tiles say **New**. What was already there when you added a share is not new.
+- **Because you watched Frieren** has titles like the last one you watched to the end, that you
+  have not started. It needs posters and descriptions.
 - **Shelves** such as **Airing now**, **Directed by Satoshi Kon** or **From MADHOUSE** appear when
   posters and descriptions are on. The app shows at most four, and only for a director, studio or
   genre with at least three titles. On a shelf, a show that is still airing says when its next
@@ -48,7 +50,16 @@ devices ([Account and sync](Account-and-Sync)).
 It is on by default, and needs posters and descriptions to know what belongs together.
 
 **Search** with **Ctrl+F** or **/**. It matches every name a title has: the English one, the
-romaji one and the name of its folder.
+romaji one and the name of its folder. With posters and descriptions on, it also finds:
+
+- **People and studios**: directors and studios whose names match. Choose one to see all their
+  titles.
+- **Genres** whose names match.
+- **Episodes** whose names match. Choose one to play it.
+
+The titles it finds come after these. Click the empty search box to see your last eight
+searches. A search is kept only when you open something it found. **Clear recent searches**
+removes the list. The list stays on this device and does not sync.
 
 **Refresh** (or **F5**) reads every share again. The app also does this by itself when a share
 has not been read for 6 hours.
@@ -98,6 +109,17 @@ top.
   its picture. Right-click an episode and choose **Mark
   watched up to here** to tick it and every episode before it.
 - **In this franchise** lists the other parts of the series, when posters and descriptions are on.
+- **More like this**, under the episodes, lists titles in your library that share the most with
+  this one: its director, studio, genres, tags and format. It leaves out the title's own
+  franchise, and shows one title from each other franchise. It needs posters and descriptions.
+- The genre chips under the description open a page with every title of that genre in your
+  library. So do the **Studio** and **Director** chips. Back, or **Esc**, returns to the title.
+- **Cast** lists the main characters and who voices them in Japanese. Click one to see every title
+  in your library with that voice actor. Search finds voice actors too.
+- **Trailer** opens the title's trailer in your web browser. The app does not play it or load it
+  itself.
+- Titles matched before this version get their cast and trailer by themselves the next time the
+  app looks up posters and descriptions.
 - With posters and descriptions on, a show's logo takes the place of its name at the top of the
   page and on the library's banner, and each episode says how long it runs. A film says how long
   it runs in the line under its name.
@@ -113,15 +135,25 @@ An episode counts as watched once you have seen 90% of it.
 The picture plays inside the app's window. Move the mouse to show the controls.
 
 - **Skip opening** and **Skip ending** appear when the file's chapters mark an opening, an ending
-  or a preview. Files without chapter names get no skip button. Turn on **Skip openings and
+  or a preview. For an anime whose file marks neither, the app asks AniSkip where they are, with
+  **Posters and descriptions** on; they then show as chapters too. Turn on **Skip openings and
   credits** in Settings to skip them without asking.
 - **Up next** counts down 10 seconds when the credits start, then plays the next episode. Choose
   **Play now**, **Cancel** or **Watch till the end**.
-- **Subtitles and audio** are chosen from the buttons at the bottom right. The app remembers your
-  choice for each show. The subtitle menu also has **Size** and **Position**, which are saved like
-  the ones in Settings and change styled subtitles only when they are restyled, and **Delay**,
-  which moves subtitles earlier or later for this file only.
+- **Subtitles and audio**, **Speed**, **Chapters** and **Sleep timer** are buttons at the bottom
+  right. Each opens a panel down the right of the picture; click the button again, or press Esc,
+  to close it.
+- **Subtitles and audio** remembers your choice for each show. The panel also has **Size** and
+  **Position**, which are saved like the ones in Settings and change styled subtitles only when
+  they are restyled, and **Delay**, which moves subtitles earlier or later for this file only.
 - **Speed** goes from 0.5× to 3×, and stays for the next episode.
+- **Sleep timer**, the moon, pauses after 30 or 60 minutes, or stops at the end of this episode
+  instead of going on to the next.
+- **Seeking and volume** show what they did in the middle of the picture. Several presses of ← or
+  → add up, so three presses of → say "+ 90 s".
+- **Paused** for 5 seconds with the mouse still, the picture dims and shows what you are watching:
+  the show's logo or name, the episode, and what it is about. Move the mouse to get the controls
+  back.
 
 ### Keyboard
 
@@ -151,7 +183,7 @@ Press **?** anywhere to see this list in the app.
 | E | The list of episodes |
 | F or double-click | Fullscreen |
 | Ctrl+S | Save the frame to `Pictures/proton-stream` |
-| Esc | Leave fullscreen, then the player |
+| Esc | Close a panel, leave fullscreen, then leave the player |
 
 Media keys and your desktop's media controls work too.
 
